@@ -60,12 +60,12 @@
 
   .page-header,
   .page-content {
-    width: min(100%, var(--wide-width));
+    width: min(100%, var(--max-width));
     margin: 0 auto;
   }
 
   .page-header {
-    margin-bottom: 4.5rem;
+    margin-bottom: 2.75rem;
   }
 
   .site-nav {
@@ -106,7 +106,7 @@
   }
 
   h1 {
-    font-size: clamp(3rem, 9vw, 5.45rem);
+    font-size: clamp(2.6rem, 8vw, 4rem);
   }
 
   h2 {
@@ -183,9 +183,11 @@
   }
 
   .intro {
-    margin-bottom: 5.1rem;
-    padding-bottom: 2.8rem;
-    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.8rem;
+  }
+
+  .archive-tags {
+    margin-top: 2rem;
   }
 
   .eyebrow {
@@ -240,113 +242,6 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .subscribe-module {
-    margin-top: 4.9rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .subscribe-module-article {
-    margin-top: 5.2rem;
-  }
-
-  .subscribe-module h2 {
-    font-size: 1.42rem;
-    margin: 0 0 0.75rem;
-  }
-
-  .subscribe-module-article h2 {
-    font-size: 1.24rem;
-  }
-
-  .subscribe-copy,
-  .subscribe-help {
-    color: var(--muted);
-    font-size: 0.98rem;
-    max-width: 30rem;
-    margin-bottom: 1rem;
-  }
-
-  .subscribe-help {
-    font-family: var(--ui-font);
-    font-size: 0.74rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--soft);
-    margin-bottom: 0;
-  }
-
-  .subscribe-rss-link {
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--muted);
-    text-decoration: none;
-  }
-
-  .subscribe-rss-link:hover,
-  .subscribe-rss-link:focus-visible {
-    color: var(--text);
-  }
-
-  .subscribe-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    align-items: center;
-  }
-
-  .subscribe-input,
-  .subscribe-button {
-    border: 1px solid var(--line-strong);
-    border-radius: 0;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-  }
-
-  .subscribe-input {
-    flex: 1 1 16rem;
-    min-width: 0;
-    padding: 0.78rem 0.88rem;
-  }
-
-  .subscribe-input::placeholder {
-    color: var(--soft);
-  }
-
-  .subscribe-input:focus,
-  .subscribe-button:focus {
-    outline: none;
-    border-color: rgba(42, 36, 31, 0.35);
-  }
-
-  .subscribe-button {
-    flex: 0 0 auto;
-    padding: 0.78rem 1rem;
-    font-family: var(--ui-font);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .subscribe-button:hover {
-    border-color: rgba(42, 36, 31, 0.3);
-  }
-
-  .subscribe-honeypot,
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
   .writing-link {
     display: flex;
     justify-content: space-between;
@@ -368,7 +263,7 @@
     font-size: 0.66rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--soft);
+    color: var(--muted);
     padding-top: 0.24rem;
   }
 
@@ -402,7 +297,7 @@
 
   .site-title {
     margin-bottom: 1rem;
-    max-width: 16rem;
+    font-size: clamp(2.65rem, 8vw, 4.5rem);
   }
 
   .site-tagline {
@@ -416,17 +311,12 @@
   }
 
   .intro-home {
-    margin-bottom: 5.8rem;
-    padding-bottom: 2.9rem;
-  }
-
-  .home-writing {
-    margin-bottom: 6.4rem;
+    margin-bottom: 2.5rem;
   }
 
   .home-writing h2 {
     margin-top: 0;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1rem;
   }
 
   .home-navline {
@@ -436,14 +326,15 @@
 
   .home-navline .section-links {
     gap: 0.45rem 1rem;
+    margin-bottom: 0;
     justify-content: flex-start;
   }
 
   .home-navline .section-links a {
     font-family: var(--ui-font);
-    font-size: 0.74rem;
+    font-size: 0.85rem;
     letter-spacing: 0.04em;
-    color: var(--soft);
+    color: var(--muted);
   }
 
   .home-navline .section-links a:hover,
@@ -627,42 +518,6 @@
     }
   }
 
-  .project-list,
-  .about-copy {
-    width: min(100%, 31.5rem);
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .project-entry {
-    padding: 1.35rem 0 1.45rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .project-entry:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .project-entry h2 {
-    margin: 0 0 0.45rem;
-    font-size: 1.28rem;
-  }
-
-  .project-entry h2 a {
-    text-decoration: none;
-  }
-
-  .project-entry h2 a:hover,
-  .project-entry h2 a:focus-visible {
-    color: var(--muted);
-  }
-
-  .project-entry p {
-    margin: 0;
-    max-width: 29rem;
-    color: var(--muted);
-  }
-
   .about-copy p {
     margin-bottom: 1.42rem;
     max-width: 31rem;
@@ -705,12 +560,8 @@
       gap: 0.35rem;
     }
 
-    .site-title {
-      max-width: none;
-    }
-
     .intro-home {
-      margin-bottom: 4.8rem;
+      margin-bottom: 2rem;
     }
 
     .writing-list li,
@@ -718,22 +569,5 @@
       padding: 1.05rem 0 1.15rem;
     }
 
-    .subscribe-form {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .subscribe-input {
-      flex: 0 0 auto;
-    }
-
-    .subscribe-help {
-      line-height: 1.5;
-    }
-
-    .project-list,
-    .about-copy {
-      width: 100%;
-    }
   }
 </style>
