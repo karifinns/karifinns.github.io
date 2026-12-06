@@ -2,11 +2,10 @@ export const siteUrl = "https://finnsson.co";
 export const siteTitle = "Kári Finnsson";
 export const siteTagline = "Dansað um arkitektúr.";
 export const siteDescription =
-  "Skrif, verkefni og fleira frá Kára Finnssyni";
+  "Skrif Kára Finnssonar";
 
 export const navigation = [
   { href: "/writing", label: "Skrif" },
-  { href: "/projects", label: "Verkefni" },
   { href: "/about", label: "Um mig" }
 ];
 
