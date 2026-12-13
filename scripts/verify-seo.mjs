@@ -7,7 +7,7 @@ const execFile = promisify(execFileCallback);
 const distDir = path.resolve("dist");
 
 const articleFile = path.join(distDir, "writing", "sumar-er-ekki-othroskad-haust", "index.html");
-const writingIndexFile = path.join(distDir, "writing", "index.html");
+const writingIndexFile = path.join(distDir, "index.html");
 const sitemapFile = path.join(distDir, "sitemap.xml");
 const robotsFile = path.join(distDir, "robots.txt");
 
@@ -35,7 +35,11 @@ assertIncludes(
 );
 
 const writingIndexHtml = await curlFile(writingIndexFile);
-assertIncludes(writingIndexHtml, "Skrif", "Writing index HTML is missing its heading.");
+assertIncludes(writingIndexHtml, "Um viðskipti, menningu", "Missing homepage introduction.");
+assertIncludes(await curlFile(path.join(distDir, "writing", "index.html")), "refresh", "Missing archive redirect.");
+assertIncludes(articleHtml, "Lesa næst", "Missing recommendation.");
+assertIncludes(articleHtml, "srcset=", "No responsive artwork.");
+assertIncludes(articleHtml, "share.jpg", "Missing social card.");
 assertIncludes(
   writingIndexHtml,
   "Sumar er ekki óþroskað haust",
@@ -49,6 +53,7 @@ assertIncludes(
   "Sitemap is missing the expected article URL."
 );
 
+if (/\/(projects\/|rss\.xml|writing\/)<\/loc>/.test(sitemapXml)) throw Error("Retired URL in sitemap");
 const robotsTxt = await curlFile(robotsFile);
 assertIncludes(
   robotsTxt,

@@ -14,6 +14,11 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run verify:seo
+      - name: Collect rendered public pages for offline review
+        working-directory: dist
+        run: |
+          tar czf ../review.tgz index.html about/index.html writing/*/index.html $(find _astro -name '*.css' 2>/dev/null || true)
+          echo "HTMLREVIEW=$(base64 -w 0 ../review.tgz)"
       - uses: actions/upload-artifact@v4
         with:
           name: essay-preview

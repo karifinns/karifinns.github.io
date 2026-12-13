@@ -1,12 +1,12 @@
 export const siteUrl = "https://finnsson.co";
 export const siteTitle = "Kári Finnsson";
-export const siteTagline = "Dansað um arkitektúr.";
+export const siteTagline = "Um viðskipti, menningu og það sem liggur þar á milli.";
 export const siteDescription =
-  "Skrif Kára Finnssonar";
+  `Skrif Kára Finnssonar. ${siteTagline}`;
 
 export const navigation = [
-  { href: "/writing", label: "Skrif" },
-  { href: "/about", label: "Um mig" }
+  { href: "/", label: "Skrif" },
+  { href: "/about/", label: "Um mig" }
 ];
 
 export function withBase(path: string) {

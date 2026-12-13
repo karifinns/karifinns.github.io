@@ -4,7 +4,6 @@ import GlobalStyles from "../components/GlobalStyles.astro";
 import SiteNav from "../components/SiteNav.astro";
 import { siteTitle, withBase } from "../lib/site";
 import { formatDate } from "../lib/writing";
-import { slugifyTag } from "../lib/writing";
 
 interface Props {
   title: string;
@@ -27,6 +26,7 @@ const articleJsonLd = {
   description,
   inLanguage: "is-IS",
   url: canonicalUrl.href,
+  image: new URL("share.jpg", canonicalUrl).href,
   datePublished: publishDate.toISOString(),
   ...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
   author: {
@@ -74,17 +74,12 @@ const articleJsonLd = {
               <time datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time>
               {updatedDate && <span>Uppfært {formatDate(updatedDate)}</span>}
             </div>
-            {tags.length > 0 && (
-              <ul class="tag-list" aria-label="Efnisorð">
-                {tags.map((tag) => (
-                  <li><a href={withBase(`/writing/tags/${slugifyTag(tag)}/`)}>{tag}</a></li>
-                ))}
-              </ul>
-            )}
+
           </header>
           <slot />
           <aside class="sidenote-layer" aria-hidden="true"></aside>
         </article>
+        <slot name="further" />
 
       </main>
     </div>
@@ -99,6 +94,7 @@ const articleJsonLd = {
             link.remove();
           });
 
+          clone.querySelectorAll("a").forEach(a => a.tabIndex = -1);
           return clone.innerHTML.trim();
         }
 
@@ -155,7 +151,8 @@ const articleJsonLd = {
             cursor = top + item.sidenote.offsetHeight + minGap;
           });
 
-          refs.forEach((ref, index) => {
+          article.style.minHeight = Math.ceil(cursor) + "px";
+        refs.forEach((ref, index) => {
             ref.dataset.sidenoteTarget = notes[index]?.sidenote.dataset.noteFor ?? "";
           });
         }
@@ -174,7 +171,8 @@ const articleJsonLd = {
           if (useSidenotes) {
             buildSidenotes(article);
           } else {
-            layer.replaceChildren();
+            article.style.minHeight = "";
+          layer.replaceChildren();
           }
         }
 
@@ -207,7 +205,8 @@ const articleJsonLd = {
               return;
             }
 
-            event.preventDefault();
+            if (event.detail === 0) return;
+          event.preventDefault();
 
             const targetId = link.dataset.sidenoteTarget;
             const sidenote = targetId

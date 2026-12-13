@@ -26,6 +26,10 @@ export function slugifyTag(tag: string) {
   return tag
     .toLowerCase()
     .trim()
+    .replaceAll("þ", "th")
+    .replaceAll("ð", "d")
+    .replaceAll("æ", "ae")
+    .normalize("NFD")
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-");
 }

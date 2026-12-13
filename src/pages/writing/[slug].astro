@@ -1,4 +1,5 @@
 ---
+import { withBase } from "../../lib/site";
 import { getCollection, render } from "astro:content";
 import WritingPageLayout from "../../layouts/WritingPageLayout.astro";
 import { getVisibleWriting } from "../../lib/writing";
@@ -8,11 +9,11 @@ export async function getStaticPaths() {
 
   return entries.map((entry) => ({
     params: { slug: entry.slug },
-    props: { entry }
+    props: { entry, next: entries.find(item => item.slug === entry.data.further) }
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 
@@ -25,4 +26,12 @@ const { Content } = await render(entry);
   canonicalPath={`/writing/${entry.slug}/`}
 >
   <Content />
+  <footer slot="further" class="reading-next">
+    {next && <>
+      <span class="reading-label">Lesa næst</span>
+      <h2><a href={withBase(`/writing/${next.slug}/`)}>{next.data.title}</a></h2>
+      <p>{next.data.description}</p>
+    </>}
+    <a class="all-writing" href={withBase("/")}>Öll skrif</a>
+  </footer>
 </WritingPageLayout>

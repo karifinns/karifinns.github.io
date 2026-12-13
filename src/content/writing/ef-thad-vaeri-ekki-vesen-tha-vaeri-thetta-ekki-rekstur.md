@@ -6,12 +6,13 @@ tags:
   - Rekstur
   - Stjórnun
   - Vinna
+further: thekking-lifstidar
 draft: false
 ---
 
-![Uppskerufólk í ökrum](/images/ef-thad-vaeri-ekki-vesen-harvest.png)
-
 Við eigum öll daga í vinnu þar sem ekkert gengur að óskum. Pantanir berast seint, fundir enda í þvaðri, reikningar stemma ekki, viðskiptavinur kvartar, starfsmenn segja upp og við töpum annað hvort tíma eða peningum eða hvoru tveggja. Svo mætum við í vinnuna næsta dag og höldum þessu áfram. Við náum árangri í einu verkefni aðeins til að missa boltann í öðru. Við eyðum mörgum klukkutímum í kynningu fyrir viðskiptavin sem kaus að fara annað með sín viðskipti. Það fóru margir dagar í að forrita virkni sem stjórnendur vilja ekki vinna áfram með.
+
+<figure><img src="/images/ef-thad-vaeri-ekki-vesen-harvest.png" alt="Uppskerufólk hvílist undir tré við akur." width="1574" height="654" loading="lazy" decoding="async"><figcaption>Pieter Bruegel eldri, The Harvesters (1565), smáatriði.</figcaption></figure>
 
 Við könnumst öll við þessa tilfinningu. En þrátt fyrir tilraunir okkar til að leysa vandamálin, þá skjóta þau alltaf kollinum upp aftur. Þegar vinnan verður einstaklega kaótísk er mér stundum hugsað til tilvitnunar frá bandarískum fjárfesti sem hefur setið lengi í mér: „Öll fyrirtæki eru lauslega virk stórslys og sum þeirra skila hagnaði þrátt fyrir það“, sagði hann í viðtali[^note1] þar sem hann fór yfir hvernig jafnvel stöðugustu fyrirtæki heimsins eru samansafn af vandamálum, ruglingi, rifrildum og óskipulagi.
 

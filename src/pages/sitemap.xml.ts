@@ -29,10 +29,7 @@ export async function GET() {
 
   const staticPages = [
     { path: "/", lastModified: latestWritingDate },
-    { path: "/writing/", lastModified: latestWritingDate },
-    { path: "/about/" },
-    { path: "/projects/" },
-    { path: "/rss.xml", lastModified: latestWritingDate }
+    { path: "/about/" }
   ];
 
   const articlePages = entries.map((entry) => ({

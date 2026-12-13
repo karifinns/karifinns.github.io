@@ -3,9 +3,9 @@ import { siteTitle } from "../lib/site";
 import { navigation, withBase } from "../lib/site";
 ---
 
-<nav aria-label="Primary" class="site-nav">
+<nav aria-label="Leiðsögn" class="site-nav">
   <a href={withBase("/")}>{siteTitle}</a>
-  {navigation.map((item) => (
+  {navigation.filter(item => item.href !== "/").map((item) => (
     <a href={withBase(item.href)}>{item.label}</a>
   ))}
 </nav>

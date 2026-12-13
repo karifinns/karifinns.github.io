@@ -8,12 +8,16 @@ export async function getStaticPaths() {
   const entries = getVisibleWriting(await getCollection("writing"));
   const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))];
 
-  return tags.map((tag) => ({
-    params: { tag: slugifyTag(tag) },
-    props: {
-      tag,
-      entries: entries.filter((entry) => entry.data.tags.includes(tag))
-    }
+  // Keep old bookmarks working when Icelandic letters change the slug.
+  const pages = new Map<string, string>();
+  for (const tag of tags) pages.set(slugifyTag(tag), tag);
+  for (const tag of tags) {
+    const old = tag.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-");
+    if (old && !pages.has(old)) pages.set(old, tag);
+  }
+  return [...pages].map(([slug, tag]) => ({
+    params: { tag: slug },
+    props: { tag, entries: entries.filter(entry => entry.data.tags.includes(tag)) }
   }));
 }
 

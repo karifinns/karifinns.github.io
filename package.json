@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/illustrate.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "verify:seo": "npm run build && node scripts/verify-seo.mjs"
@@ -15,7 +15,8 @@
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^5.0.0",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "typescript": "^5.6.3"

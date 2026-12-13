@@ -6,10 +6,13 @@ tags:
   - Hagfræði
   - Menning
   - Þekkingarstörf
+further: thau-sem-skrifa
 draft: false
 ---
-![Whistler](/images/whistler.jpg)
+
 Bandaríski málarinn James McNeill Whistler[^note1] fór eitt sinn í mál við listgagnrýnandann John Ruskin. Whistler kærði Ruskin fyrir meiðyrði vegna þess að hinn síðarnefndi rakkaði niður verk hans og sagði það fásinnu að einhver óskaði eftir „tvöhundruð gíneum fyrir málningarslettum í andlit almennings“. Verkið sem Ruskin vísaði til voru svokölluð „næturljóð“ eftir Whistler þar sem hann málaði impressjóníska mynd af flugeldasýningu. Upphæðin sem Ruskin nefnir, 200 gíneur, var há upphæð á áttunda áratug 19. aldar, líklega tugir milljóna króna á verðlagi dagsins í dag.
+
+<figure><img src="/images/whistler.jpg" alt="Gylltir neistar úr flugeldi yfir dimmu vatni." width="2030" height="2700" loading="lazy" decoding="async"><figcaption>James McNeill Whistler, Nocturne in Black and Gold – The Falling Rocket (1875).</figcaption></figure>
 
 Í réttarhöldunum var Whistler spurður hvað það hafi tekið hann langan tíma að mála verkið sem um ræðir og hann svaraði því að það tæki hann um tvo daga að klára.
 
