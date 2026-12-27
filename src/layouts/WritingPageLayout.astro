@@ -13,9 +13,11 @@ interface Props {
   updatedDate?: Date;
   tags?: string[];
   canonicalPath?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title, description, publishDate, updatedDate, tags = [], canonicalPath } = Astro.props;
+const { title, description, publishDate, updatedDate, tags = [], canonicalPath, image, imageAlt } = Astro.props;
 const basedCanonicalPath = canonicalPath?.startsWith(import.meta.env.BASE_URL)
   ? canonicalPath
   : withBase(canonicalPath ?? Astro.url.pathname);
@@ -28,6 +30,7 @@ const articleJsonLd = {
   inLanguage: "is-IS",
   url: canonicalUrl.href,
   datePublished: publishDate.toISOString(),
+  ...(image ? { image: new URL(withBase(image), Astro.site).href } : {}),
   ...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
   author: {
     "@type": "Person",
@@ -56,6 +59,8 @@ const articleJsonLd = {
       ogType="article"
       publishedTime={publishDate}
       modifiedTime={updatedDate}
+      image={image}
+      imageAlt={imageAlt}
     />
     <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
     <GlobalStyles />

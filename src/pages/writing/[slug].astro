@@ -22,6 +22,8 @@ const { Content } = await render(entry);
   publishDate={entry.data.publishDate}
   updatedDate={entry.data.updatedDate}
   tags={entry.data.tags}
+  image={entry.data.image}
+  imageAlt={entry.data.imageAlt}
   canonicalPath={`/writing/${entry.slug}/`}
 >
   <Content />
